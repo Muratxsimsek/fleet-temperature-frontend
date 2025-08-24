@@ -1,0 +1,1611 @@
+/* HeatMapView Styles */
+.heatmap-view {
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.heatmap-header {
+  text-align: center;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.heatmap-header h1 {
+  margin: 0 0 20px 0;
+  font-size: 2.5rem;
+  background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.aircraft-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.aircraft-selector label {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.aircraft-selector select {
+  padding: 12px 20px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  background: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 250px;
+}
+
+.aircraft-selector select:hover {
+  border-color: #667eea;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+.aircraft-selector select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.data-source-info {
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.websocket-info {
+  background-color: #e8f5e8;
+  color: #2d5a2d;
+  border: 1px solid #c3e6c3;
+}
+
+.database-info {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  border: 1px solid #bbdefb;
+}
+
+.refresh-btn {
+  padding: 12px 20px;
+  border: 2px solid #4CAF50;
+  border-radius: 12px;
+  background: #4CAF50;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refresh-btn:hover {
+  background: #45a049;
+  border-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.refresh-btn:active {
+  transform: translateY(0);
+}
+
+/* Error Panel */
+.error-panel {
+  background: rgba(255, 193, 7, 0.1);
+  border: 2px solid #ffc107;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 5px 15px rgba(255, 193, 7, 0.2);
+}
+
+.error-icon {
+  font-size: 1.5rem;
+}
+
+.error-message {
+  color: #856404;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Aircraft Info Panel */
+.aircraft-info-panel {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.aircraft-info-panel h2 {
+  margin: 0 0 20px 0;
+  font-size: 2rem;
+  color: #333;
+  text-align: center;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+
+.info-item .label {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.9rem;
+  min-width: 120px;
+  text-align: center;
+}
+
+.info-item .value {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  width: fit-content;
+  min-width: 80px;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 auto;
+}
+
+.status-active {
+  background: #4CAF50;
+  color: white;
+}
+
+.status-maintenance {
+  background: #FF9800;
+  color: white;
+}
+
+.status-grounded {
+  background: #F44336;
+  color: white;
+}
+
+/* Heat Map Container */
+.heatmap-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.aircraft-outline {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 30px;
+  border: 2px solid #ddd;
+  box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Aircraft Body Shape */
+.aircraft-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Aircraft Nose */
+.aircraft-nose {
+  position: absolute;
+  top: 30%;
+  left: 5%;
+  width: 8%;
+  height: 20%;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 2px solid #6c757d;
+  border-radius: 50px 0 0 50px;
+  box-shadow: 
+    inset 0 3px 8px rgba(255, 255, 255, 0.3),
+    0 3px 10px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+/* Aircraft Tail */
+.aircraft-tail {
+  position: absolute;
+  top: 25%;
+  right: 5%;
+  width: 8%;
+  height: 25%;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border: 2px solid #6c757d;
+  border-radius: 0 50px 50px 0;
+  box-shadow: 
+    inset 0 3px 8px rgba(255, 255, 255, 0.3),
+    0 3px 10px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+/* Aircraft Engines */
+.left-engine {
+  position: absolute;
+  top: 45%;
+  left: 15%;
+  width: 12%;
+  height: 8%;
+  background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+  border: 2px solid #495057;
+  border-radius: 20px;
+  box-shadow: 
+    inset 0 2px 5px rgba(255, 255, 255, 0.2),
+    0 3px 10px rgba(0, 0, 0, 0.3);
+  z-index: 4;
+}
+
+.right-engine {
+  position: absolute;
+  top: 45%;
+  right: 15%;
+  width: 12%;
+  height: 8%;
+  background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+  border: 2px solid #495057;
+  border-radius: 20px;
+  box-shadow: 
+    inset 0 2px 5px rgba(255, 255, 255, 0.2),
+    0 3px 10px rgba(0, 0, 0, 0.3);
+  z-index: 4;
+}
+
+/* Aircraft Silhouette */
+.aircraft-body::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  right: 10%;
+  bottom: 25%;
+  background: linear-gradient(135deg, #e8f4fd 0%, #b3d9f2 100%);
+  border-radius: 200px;
+  border: 3px solid #4a90e2;
+  box-shadow: 
+    inset 0 5px 15px rgba(255, 255, 255, 0.9),
+    0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Aircraft Windows */
+.aircraft-body::after {
+  content: '';
+  position: absolute;
+  top: 40%;
+  left: 20%;
+  right: 20%;
+  height: 6%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 1%,
+    #87ceeb 1%,
+    #87ceeb 2%,
+    transparent 2%,
+    transparent 3%
+  );
+  border-radius: 15px;
+  opacity: 0.9;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Aircraft Wings - Hidden */
+.left-wing {
+  display: none;
+}
+
+.right-wing {
+  display: none;
+}
+
+/* Wing hover effects */
+.left-wing:hover,
+.right-wing:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    inset 0 3px 8px rgba(255, 255, 255, 0.4),
+    0 5px 15px rgba(0, 0, 0, 0.3);
+  z-index: 5;
+}
+
+.aircraft-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Aircraft Zones */
+.zone {
+  position: absolute;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  box-shadow: 
+    0 5px 15px rgba(0, 0, 0, 0.3),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  z-index: 10;
+}
+
+/* Zone-specific styling */
+.zone[data-zone="FWD"] {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.8), rgba(255, 165, 0, 0.8));
+  border-color: #FF8C00;
+  box-shadow: 
+    0 5px 15px rgba(255, 215, 0, 0.6),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.zone[data-zone="MID"] {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.8), rgba(110, 221, 214, 0.8));
+  border-color: #2ECC71;
+  box-shadow: 
+    0 5px 15px rgba(78, 205, 196, 0.6),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.zone[data-zone="AFT"] {
+  background: linear-gradient(135deg, rgba(219, 68, 55, 0.8), rgba(231, 76, 60, 0.8));
+  border-color: #C0392B;
+  box-shadow: 
+    0 5px 15px rgba(219, 68, 55, 0.6),
+    inset 0 2px 5px rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.zone:hover {
+  transform: scale(1.08) translateY(-5px);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    inset 0 2px 5px rgba(255, 255, 255, 0.5);
+  z-index: 10;
+  border-width: 4px;
+}
+
+.zone:active {
+  transform: scale(1.02) translateY(-2px);
+}
+
+.zone-label {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.zone-temperature {
+  font-size: 0.8rem;
+  opacity: 0.95;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 3px 8px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+  /* Real-time Update Indicator */
+  .realtime-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    border-radius: 10px;
+  }
+
+  .indicator-dot {
+    width: 12px;
+    height: 12px;
+    background: #4CAF50;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  .indicator-text {
+    color: #4CAF50;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+/* Aircraft Details */
+.aircraft-details {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.nose {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #2c3e50, #34495e);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 0 20px 20px 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.3);
+  border: 2px solid #2c3e50;
+  border-left: none;
+}
+
+.tail {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #34495e, #2c3e50);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px 0 0 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.3);
+  border: 2px solid #2c3e50;
+  border-right: none;
+}
+
+.wing-left {
+  position: absolute;
+  top: 25%;
+  left: 12%;
+  background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: rotate(-45deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  border: 2px solid #7f8c8d;
+}
+
+.wing-right {
+  position: absolute;
+  top: 25%;
+  right: 12%;
+  background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: rotate(45deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  border: 2px solid #7f8c8d;
+}
+
+/* Temperature Legend */
+.temperature-legend {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.temperature-legend h3 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.legend-items {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.legend-item:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.legend-item span {
+  font-weight: 500;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+/* Alarms Panel */
+.alarms-panel {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.5s ease;
+  height: 160px; /* Fixed height to prevent UI jumping */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  overflow: hidden;
+  gap: 20px;
+}
+
+/* Alarm Panel Sections */
+.alarm-left-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  flex-shrink: 0;
+}
+
+.alarm-center-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  flex-shrink: 0;
+}
+
+.alarm-right-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Alarms Panel - No Alarms (Soluk) */
+.alarms-panel.no-alarms {
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid #e9ecef;
+  opacity: 0.8;
+}
+
+.alarms-panel.no-alarms h3 {
+  color: #6c757d;
+}
+
+/* Alarms Panel - Has Alarms (Yanıp sönen) */
+.alarms-panel.has-alarms {
+  background: rgba(255, 255, 255, 0.98);
+  border: 3px solid #ff6b6b;
+  animation: alarmPulse 2s infinite;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    0 0 20px rgba(255, 107, 107, 0.3);
+}
+
+@keyframes alarmPulse {
+  0%, 100% { 
+    border-color: #ff6b6b;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.2),
+      0 0 20px rgba(255, 107, 107, 0.3);
+  }
+  50% { 
+    border-color: #ff4757;
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.2),
+      0 0 30px rgba(255, 107, 107, 0.6);
+  }
+}
+
+.alarms-panel h3 {
+  margin: 0 0 12px 0;
+  text-align: center;
+  font-size: 1.4rem;
+  color: #d32f2f;
+}
+
+.alarm-source-info {
+  text-align: center;
+  margin-bottom: 15px;
+  padding: 6px 12px;
+  background-color: #e8f5e8;
+  color: #2d5a2d;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid #c3e6c3;
+}
+
+.alarm-rules-info {
+  margin-bottom: 15px;
+}
+
+.alarm-rules-info summary {
+  cursor: pointer;
+  padding: 10px 15px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #495057;
+  transition: all 0.3s ease;
+}
+
+.alarm-rules-info summary:hover {
+  background-color: #e9ecef;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.rule-item {
+  padding: 12px;
+  border-radius: 8px;
+  border-left: 4px solid;
+  background-color: white;
+}
+
+.rule-item.critical {
+  border-left-color: #f44336;
+}
+
+.rule-item.warning {
+  border-left-color: #ff9800;
+}
+
+.rule-item.info {
+  border-left-color: #2196f3;
+}
+
+.rule-item.normal {
+  border-left-color: #4caf50;
+}
+
+.rule-severity {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.rule-threshold {
+  display: block;
+  font-weight: 600;
+  color: #666;
+  font-size: 0.8rem;
+  margin-bottom: 3px;
+}
+
+.rule-desc {
+  display: block;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* Route History Debug Panel */
+.route-history-debug-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.route-history-debug-panel h3 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.route-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.route-history-item {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  border-left: 5px solid #667eea;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.route-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.aircraft-id {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.route-count {
+  background: #667eea;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.route-history-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.route-history-route {
+  background: #f8f9fa;
+  color: #666;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  border: 1px solid #e9ecef;
+}
+
+.route-history-route.latest {
+  background: #28a745;
+  color: white;
+  border-color: #28a745;
+  font-weight: 600;
+}
+
+/* Route Analysis Panel */
+.route-analysis-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.route-analysis-panel h3 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.route-item {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  border-left: 5px solid;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.route-item.increasing {
+  border-left-color: #ff6b6b;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+}
+
+.route-item.decreasing {
+  border-left-color: #4ecdc4;
+  background: linear-gradient(135deg, #f0fffd 0%, #e8fffb 100%);
+}
+
+.route-item.stable {
+  border-left-color: #f5a623;
+  background: linear-gradient(135deg, #fffbf0 0%, #fff8e8 100%);
+}
+
+.route-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.route-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.trend-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.trend-badge.increasing {
+  background: #ff6b6b;
+  color: white;
+}
+
+.trend-badge.decreasing {
+  background: #4ecdc4;
+  color: white;
+}
+
+.trend-badge.stable {
+  background: #f5a623;
+  color: white;
+}
+
+.route-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  display: block;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* Zone Temperature Details Panel */
+.zone-temperature-details-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.zone-temperature-details-panel h3 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.zone-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.zone-detail-item {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  border-left: 5px solid #667eea;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.zone-detail-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.zone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.zone-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.zone-temp {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #667eea;
+}
+
+.zone-status {
+  text-align: center;
+}
+
+.status-indicator {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.status-indicator.normal {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-indicator.warning {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-indicator.critical {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px 20px 30px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #666;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close-btn:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.modal-body {
+  padding: 30px;
+}
+
+/* Rules Button */
+.rules-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 12px rgba(102, 126, 234, 0.3);
+}
+
+.rules-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.alarms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  width: 100%;
+  align-items: center; /* Center content vertically */
+  justify-content: center; /* Center content horizontally */
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.alarm-item {
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid;
+  transition: all 0.3s ease;
+  min-height: 80px; /* Fixed height for alarm items */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 160px;
+  max-width: 200px;
+}
+
+.alarm-item.severity-critical {
+  background: rgba(244, 67, 54, 0.1);
+  border-color: #f44336;
+  animation: criticalAlarmPulse 1.5s infinite;
+}
+
+.alarm-item.severity-warning {
+  background: rgba(255, 152, 0, 0.1);
+  border-color: #ff9800;
+  animation: warningAlarmPulse 2s infinite;
+}
+
+.alarm-item.severity-info {
+  background: rgba(33, 150, 243, 0.1);
+  border-color: #2196f3;
+  animation: infoAlarmPulse 3s infinite;
+}
+
+@keyframes criticalAlarmPulse {
+  0%, 100% { 
+    border-color: #f44336;
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.3);
+  }
+  50% { 
+    border-color: #d32f2f;
+    box-shadow: 0 0 20px rgba(244, 67, 54, 0.6);
+  }
+}
+
+@keyframes warningAlarmPulse {
+  0%, 100% { 
+    border-color: #ff9800;
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+  }
+  50% { 
+    border-color: #f57c00;
+    box-shadow: 0 0 15px rgba(255, 152, 0, 0.5);
+  }
+}
+
+@keyframes infoAlarmPulse {
+  0%, 100% { 
+    border-color: #2196f3;
+    box-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+  }
+  50% { 
+    border-color: #1976d2;
+    box-shadow: 0 0 15px rgba(33, 150, 243, 0.5);
+  }
+}
+
+.alarm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.alarm-severity {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.severity-critical .alarm-severity {
+  color: #f44336;
+}
+
+.severity-warning .alarm-severity {
+  color: #ff9800;
+}
+
+.severity-info .alarm-severity {
+  color: #2196f3;
+}
+
+.alarm-time {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.alarm-message {
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* No Alarms Message */
+.no-alarms-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 15px;
+  text-align: center;
+  height: 150px; /* Fixed height to prevent UI jumping */
+}
+
+.no-alarms-icon {
+  font-size: 2rem;
+  opacity: 0.7;
+}
+
+.no-alarms-text {
+  color: #6c757d;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  max-width: 200px;
+  text-align: center;
+}
+
+/* Zone Details */
+.zone-details {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.zone-details h3 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.zone-detail-item {
+  background: rgba(0, 0, 0, 0.03);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.zone-detail-item:hover {
+  background: rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.zone-detail-item.has-alarm {
+  border: 2px solid #ff6b6b;
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.zone-detail-item.has-alarm:hover {
+  background: rgba(255, 107, 107, 0.1);
+  box-shadow: 0 5px 20px rgba(255, 107, 107, 0.2);
+}
+
+.zone-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.zone-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+
+.zone-temp-indicator {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.alarm-badge {
+  font-size: 1.2rem;
+  animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.zone-temp-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.zone-status {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.zone-alarm-message {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #d32f2f;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Loading */
+.heatmap-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.heatmap-loading p {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .heatmap-view {
+    padding: 15px;
+  }
+  
+  .heatmap-header h1 {
+    font-size: 2rem;
+  }
+  
+  .aircraft-selector {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .aircraft-selector select {
+    min-width: 200px;
+  }
+  
+  .refresh-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .heatmap-container {
+    padding: 20px;
+  }
+  
+  .aircraft-outline {
+    height: 300px;
+  }
+  
+  .zone {
+    font-size: 0.6rem;
+  }
+  
+  .zone-label {
+    font-size: 0.5rem;
+  }
+  
+  .zone-temperature {
+    font-size: 0.5rem;
+  }
+  
+  .legend-items {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .zone-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Mobile'da alarm panel height'ı küçült */
+  .alarms-panel {
+    min-height: 180px;
+  }
+  
+  .no-alarms-message {
+    min-height: 120px;
+    padding: 30px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heatmap-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .aircraft-outline {
+    height: 250px;
+  }
+  
+  .zone {
+    font-size: 0.5rem;
+  }
+  
+  /* Small mobile'da alarm panel height'ı daha da küçült */
+  .alarms-panel {
+    min-height: 160px;
+    padding: 20px;
+  }
+  
+  .no-alarms-message {
+  min-height: 60px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+  
+  .alarm-item {
+    min-height: 100px;
+    padding: 15px;
+  }
+}
+
+/* Time-based Heat Map Chart */
+.time-heatmap-chart {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 30px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.time-heatmap-chart h3 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.date-range-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.date-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.date-input-group label {
+  font-weight: 600;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.date-input {
+  padding: 10px 15px;
+  border: 2px solid #e9ecef;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.update-chart-btn {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.update-chart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.heatmap-chart-container {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 500px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.heatmap-chart-container canvas {
+  border: 1px solid #e9ecef;
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto;
+}
