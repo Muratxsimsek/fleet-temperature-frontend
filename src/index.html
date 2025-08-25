@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleet Temperature System Board</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            color: #333;
+            margin-top: 0;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-active { background-color: #4CAF50; }
+        .status-warning { background-color: #FF9800; }
+        .status-critical { background-color: #F44336; }
+        .temperature-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .aircraft-list {
+            list-style: none;
+            padding: 0;
+        }
+        .aircraft-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 100px;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛩️ Fleet Temperature System Board</h1>
+            <p>Real-time Aircraft Cabin Temperature Monitoring Dashboard</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>📊 System Status</h3>
+                <div>
+                    <span class="status-indicator status-active"></span>
+                    <strong>Backend:</strong> Connected
+                </div>
+                <div>
+                    <span class="status-indicator status-active"></span>
+                    <strong>Kafka:</strong> Active
+                </div>
+                <div>
+                    <span class="status-indicator status-active"></span>
+                    <strong>Database:</strong> Online
+                </div>
+                <div>
+                    <span class="status-indicator status-active"></span>
+                    <strong>WebSocket:</strong> Ready
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🌡️ Current Temperature</h3>
+                <div class="temperature-display">22.5°C</div>
+                <div style="text-align: center; color: #4CAF50;">
+                    <strong>Status: Normal</strong>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>✈️ Active Aircraft</h3>
+                <ul class="aircraft-list">
+                    <li class="aircraft-item">
+                        <strong>AC-001:</strong> Boeing 737 - Route: IST-LHR
+                    </li>
+                    <li class="aircraft-item">
+                        <strong>AC-002:</strong> Airbus A320 - Route: IST-CDG
+                    </li>
+                    <li class="aircraft-item">
+                        <strong>AC-003:</strong> Boeing 787 - Route: IST-JFK
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>🚨 Recent Alarms</h3>
+                <div style="color: #F44336; font-weight: bold;">
+                    No active alarms
+                </div>
+                <p style="color: #666; font-size: 0.9rem;">
+                    System monitoring 24/7 for temperature anomalies
+                </p>
+            </div>
+            
+            <div class="card">
+                <h3>📈 Performance Metrics</h3>
+                <div>
+                    <strong>Messages/sec:</strong> 150
+                </div>
+                <div>
+                    <strong>Response Time:</strong> 45ms
+                </div>
+                <div>
+                    <strong>Uptime:</strong> 99.9%
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>🔧 Quick Actions</h3>
+                <button style="background: #667eea; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin: 5px; cursor: pointer;">
+                    Refresh Data
+                </button>
+                <button style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin: 5px; cursor: pointer;">
+                    View Logs
+                </button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; color: white; margin-top: 40px;">
+            <p>🔄 Real-time updates via WebSocket | 📱 Responsive Design | 🚀 High Performance</p>
+        </div>
+    </div>
+</body>
+</html>
